@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para minha princesa</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(180deg,#071028,#020617);
+color:white;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+overflow:hidden;
+}
+
+/* estrelas */
+
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:0.6;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2}
+to{opacity:1}
+}
+
+/* corações */
+
+.heart{
+position:fixed;
+bottom:-20px;
+animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+from{transform:translateY(0);opacity:1}
+to{transform:translateY(-110vh);opacity:0}
+}
+
+.container{
+max-width:520px;
+width:100%;
+z-index:10;
+}
+
+h1{
+font-size:34px;
+color:#7db8ff;
+text-shadow:0 0 20px #5fa8ff;
+margin-bottom:10px;
+}
+
+.days{
+font-size:14px;
+opacity:0.8;
+margin-bottom:20px;
+}
+
+.card{
+background:#0b1734;
+border-radius:20px;
+padding:35px;
+box-shadow:0 0 35px rgba(0,0,0,0.6);
+min-height:200px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.message{
+font-size:19px;
+line-height:1.7;
+min-height:120px;
+white-space:pre-line;
+}
+
+button{
+margin-top:25px;
+border:none;
+padding:16px 40px;
+font-size:18px;
+border-radius:40px;
+background:linear-gradient(45deg,#6fb3ff,#ff4c6d);
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* personagens */
+
+.snoopy{
+position:fixed;
+bottom:10px;
+right:10px;
+width:80px;
+opacity:0.9;
+}
+
+.kitty{
+position:fixed;
+bottom:10px;
+left:10px;
+width:80px;
+opacity:0.9;
+}
+
+.cat{
+position:fixed;
+bottom:-50px;
+font-size:26px;
+animation:catRise 7s linear;
+}
+
+@keyframes catRise{
+from{transform:translateY(0)}
+to{transform:translateY(-110vh)}
+}
+
+.final{
+display:none;
+margin-top:25px;
+font-size:22px;
+color:#7db8ff;
+text-shadow:0 0 10px #5fa8ff;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Para minha princesa 💙</h1>
+<div class="days" id="contador"></div>
+
+<div class="card">
+
+<div class="message" id="texto"></div>
+
+<button id="btn" onclick="next()">Continuar 💌</button>
+
+<div class="final" id="final">
+💙 Eu te amo infinito 💙
+<br><br>
+<button onclick="explosao()">Eu também te amo</button>
+</div>
+
+</div>
+</div>
+
+<img class="snoopy" src="https://upload.wikimedia.org/wikipedia/en/5/53/Snoopy_Peanuts.png">
+<img class="kitty" src="https://upload.wikimedia.org/wikipedia/en/0/05/Hello_Kitty_character_portrait.png">
+
+<script>
+
+const mensagens=[
+
+`Oi amor 💙
+
+Eu fiz uma coisinha pra você...
+então continua lendo.`,
+
+`Eu fiquei pensando muito em tudo que aconteceu com a gente.
+
+Nos momentos bons,
+nos momentos difíceis,
+nas brigas,
+e nas risadas que só a gente tem.`,
+
+`Mesmo com tudo isso acontecendo,
+tem uma coisa que nunca mudou:
+
+eu continuo te amando muito.`,
+
+`Você é minha princesa,
+minha chatinha,
+meu amor.
+
+A menina que consegue mudar completamente meu dia
+só com uma mensagem.`,
+
+`A menina que eu quero cuidar,
+proteger
+e fazer sorrir.`,
+
+`Eu sei que às vezes eu falo besteira.
+Às vezes eu me irrito,
+às vezes eu não penso antes de falar.
+
+E eu sinto muito por isso.`,
+
+`Mas mesmo quando eu erro,
+uma coisa nunca mudou:
+
+eu nunca deixei de ser
+o neném da minha princesa.`,
+
+`Eu não quero desistir da gente.
+
+Eu quero melhorar,
+quero aprender,
+quero crescer com você.`,
+
+`Eu escolho você.
+
+Hoje.
+Amanhã.
+E todos os dias.`,
+
+`Porque a verdade é simples:
+
+eu não consigo imaginar minha vida sem você nela.
+
+💙 Com amor,
+Miguel`
+]
+
+let index=0
+let typing=false
+
+function typeText(text){
+
+typing=true
+let i=0
+let el=document.getElementById("texto")
+el.innerHTML=""
+
+let interval=setInterval(()=>{
+
+el.innerHTML+=text.charAt(i)
+i++
+
+if(i>=text.length){
+clearInterval(interval)
+typing=false
+}
+
+},28)
+
+}
+
+function next(){
+
+if(typing)return
+
+index++
+
+if(index<mensagens.length){
+
+typeText(mensagens[index])
+
+}else{
+
+document.getElementById("btn").style.display="none"
+document.getElementById("final").style.display="block"
+
+}
+
+}
+
+typeText(mensagens[0])
+
+/* contador */
+
+let inicio=new Date("2025-02-19")
+let hoje=new Date()
+let dias=Math.floor((hoje-inicio)/(1000*60*60*24))
+
+document.getElementById("contador").innerText=
+"Desde 19/02/2025 — "+dias+" dias juntos 💙"
+
+/* estrelas */
+
+for(let i=0;i<60;i++){
+
+let star=document.createElement("div")
+star.className="star"
+star.style.top=Math.random()*100+"%"
+star.style.left=Math.random()*100+"%"
+star.style.animationDuration=(2+Math.random()*3)+"s"
+
+document.body.appendChild(star)
+
+}
+
+/* corações */
+
+setInterval(()=>{
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="💙"
+heart.style.left=Math.random()*100+"%"
+heart.style.fontSize=(16+Math.random()*14)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+
+},700)
+
+/* gatinhos */
+
+setInterval(()=>{
+
+let cat=document.createElement("div")
+cat.className="cat"
+cat.innerHTML="🐱"
+cat.style.left=Math.random()*100+"%"
+
+document.body.appendChild(cat)
+
+setTimeout(()=>cat.remove(),7000)
+
+},5000)
+
+/* explosão final */
+
+function explosao(){
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div")
+heart.innerHTML="💙"
+heart.style.position="fixed"
+heart.style.left="50%"
+heart.style.top="50%"
+heart.style.fontSize="20px"
+
+let x=(Math.random()-0.5)*600
+let y=(Math.random()-0.5)*600
+
+heart.style.transition="1s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.style.transform=`translate(${x}px,${y}px)`
+heart.style.opacity=0
+},50)
+
+setTimeout(()=>heart.remove(),1200)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
